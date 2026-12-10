@@ -150,6 +150,10 @@
       transform: scale(1);
     }
 
+    /* Hide scrollbar for mobile quick nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     /* Smooth scroll reveal */
     .reveal-section {
       opacity: 0;
@@ -173,20 +177,20 @@
 <body class="page-bg text-slate-900 font-sans antialiased pb-28 sm:pb-12 selection:bg-emerald-200 selection:text-emerald-950">
 
   <!-- TOP GLASS HEADER -->
-  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-emerald-100/80 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 min-w-0 group">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-emerald-100/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between gap-2.5">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
         <div
-          class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-emerald-900/20 shrink-0 ring-2 ring-amber-300/60 group-hover:scale-105 transition">
+          class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-700 text-white flex items-center justify-center font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-900/20 shrink-0 ring-2 ring-amber-300/60 group-hover:scale-105 transition">
           <span>AF</span>
-          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-amber-400 border-2 border-white"></span>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 border-2 border-white"></span>
         </div>
         <div class="min-w-0">
-          <p class="text-sm font-extrabold text-slate-950 truncate leading-tight">
+          <p class="text-[13px] sm:text-sm font-extrabold text-slate-950 truncate leading-tight">
             Yayasan Cahaya Teladan Al Fatih
           </p>
-          <p class="text-[11px] font-semibold text-emerald-700 truncate">
-            Khitan Massal Gratis • Paiton, Probolinggo
+          <p class="text-[10px] sm:text-[11px] font-semibold text-emerald-700 truncate">
+            Khitan Massal Gratis • Paiton
           </p>
         </div>
       </a>
@@ -200,51 +204,62 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <span id="nav-status-pill"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[11px] font-extrabold shadow-sm">
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[10px] sm:text-[11px] font-extrabold shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>DIBUKA</span>
         </span>
       </div>
     </div>
+
+    <!-- Mobile Quick Jump Nav -->
+    <div class="md:hidden border-t border-emerald-100/70 bg-white/75">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-bold text-slate-600">
+        <a href="#kuota" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 whitespace-nowrap shrink-0 active:scale-95 transition">Kuota Live</a>
+        <a href="#alur" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Cara Daftar</a>
+        <a href="#info" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Jadwal &amp; Lokasi</a>
+        <a href="#syarat" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Syarat</a>
+        <a href="#kontak-admin" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Kontak Admin</a>
+      </div>
+    </div>
   </header>
 
   <!-- HERO INTRO STRIP -->
-  <div class="relative overflow-hidden border-b border-emerald-100/70 bg-gradient-to-b from-white/70 to-transparent islamic-pattern">
-    <div class="max-w-5xl mx-auto px-4 pt-7 pb-5 sm:pt-9 sm:pb-6">
+  <div class="relative overflow-hidden border-b border-emerald-100/70 bg-gradient-to-b from-white/75 to-transparent islamic-pattern">
+    <div class="max-w-5xl mx-auto px-4 pt-5 pb-5 sm:pt-9 sm:pb-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-2.5 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-200/80 shadow-sm text-[11px] font-extrabold text-emerald-800">
-            <span class="flex h-2 w-2 relative">
+        <div class="space-y-2 sm:space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-emerald-200/80 shadow-sm text-[10px] sm:text-[11px] font-extrabold text-emerald-800">
+            <span class="flex h-2 w-2 relative shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
             </span>
             <span>PROGRAM SOSIAL 2026 • DIBUKA UNTUK UMUM</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-950 leading-[1.12]">
+          <h1 class="text-[28px] sm:text-4xl font-black tracking-tight text-slate-950 leading-[1.12]">
             Khitan Massal
             <span class="bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-600 bg-clip-text text-transparent">Gratis 100%</span>
           </h1>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+          <p class="text-[13px] sm:text-base text-slate-600 leading-relaxed max-w-xl">
             Diselenggarakan oleh <strong class="text-slate-900">Yayasan Cahaya Teladan Al Fatih</strong>, Paiton, Probolinggo. Kuota terbatas <strong class="text-emerald-800">150 peserta</strong> — pantau sisa kuota secara langsung &amp; daftar mudah via WhatsApp.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/95 border border-emerald-100 shadow-sm text-xs font-bold text-slate-800">
-            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-2xl bg-white/95 border border-emerald-100 shadow-sm text-[11px] sm:text-xs font-bold text-slate-800">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </span>
-            <span>Sabtu, 26 Des 2026</span>
+            <span class="truncate">26 Des 2026</span>
           </div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-50/95 border border-amber-200/80 shadow-sm text-xs font-extrabold text-amber-900">
-            <span class="w-6 h-6 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center">
+          <div class="inline-flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-2xl bg-amber-50/95 border border-amber-200/80 shadow-sm text-[11px] sm:text-xs font-extrabold text-amber-900">
+            <span class="w-6 h-6 rounded-lg bg-amber-200/80 text-amber-800 flex items-center justify-center shrink-0">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </span>
-            <span>Biaya Rp 0 (Gratis)</span>
+            <span class="truncate">Biaya Rp 0</span>
           </div>
         </div>
       </div>
@@ -283,10 +298,10 @@
     </section>
 
     <!-- HERO POSTER + KUOTA LIVE CARD -->
-    <section id="kuota" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-20">
+    <section id="kuota" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start scroll-mt-28">
       <!-- Poster Resmi (Portrait) -->
       <div
-        class="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none bg-white rounded-3xl border border-emerald-100/90 shadow-soft overflow-hidden group/poster">
+        class="order-2 lg:order-1 lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none bg-white rounded-3xl border border-emerald-100/90 shadow-soft overflow-hidden group/poster">
         <div class="relative bg-emerald-950/5 overflow-hidden">
           <button type="button" id="btn-zoom-poster" class="block w-full text-left relative cursor-zoom-in focus:outline-none" aria-label="Perbesar Poster">
             <img src="./poster-khitan-massal.jpg" alt="Poster Resmi Khitan Massal Gratis Yayasan Cahaya Teladan Al Fatih"
@@ -331,14 +346,14 @@
 
           <div class="grid grid-cols-3 gap-2">
             <a href="./poster-khitan-massal.jpg" download="Poster-Khitan-Massal-Gratis-Al-Fatih.jpg"
-              class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+              class="inline-flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-[11px] sm:text-xs font-bold whitespace-nowrap transition">
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
               </svg>
               <span>Unduh</span>
             </a>
             <button type="button" id="btn-share-wa"
-              class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold transition cursor-pointer">
+              class="inline-flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer">
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
                   d="M8.684 13.342a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
@@ -346,7 +361,7 @@
               <span>Bagikan</span>
             </button>
             <button type="button" id="btn-copy-link"
-              class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
+              class="inline-flex items-center justify-center gap-1 px-2 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 border border-amber-200 text-amber-900 text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer">
               <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
@@ -357,54 +372,54 @@
       </div>
 
       <!-- Kartu Kuota Beranimasi + Tombol Daftar Utama + Countdown -->
-      <div class="lg:col-span-7 space-y-5">
-        <div class="bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-6 relative overflow-hidden">
+      <div class="order-1 lg:order-2 lg:col-span-7 space-y-5">
+        <div class="bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 sm:space-y-6 relative overflow-hidden">
           <!-- Subtle decorative top accent gradient -->
           <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-400"></div>
 
-          <div class="flex items-start justify-between gap-3 pt-1">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div class="flex items-start justify-between gap-2 pt-1">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
                 <span>Status Kuota Real-Time</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-black text-slate-950 mt-0.5 tracking-tight">
+              <h2 class="text-lg sm:text-2xl font-black text-slate-950 mt-0.5 tracking-tight">
                 Kuota Peserta Khitan Massal
               </h2>
             </div>
             <span id="quota-percent-badge"
-              class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold tabular-nums shrink-0 shadow-sm">
+              class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] sm:text-xs font-extrabold tabular-nums shrink-0 shadow-sm whitespace-nowrap">
               55% Terisi
             </span>
           </div>
 
           <!-- 3 Kotak Angka Animasi -->
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-50 to-emerald-50/40 border border-emerald-200/80 p-3.5 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
-              <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-emerald-50 to-emerald-50/40 border border-emerald-200/80 px-2 py-3 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
+              <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 whitespace-nowrap">
                 Terdaftar
               </p>
-              <p id="stat-registered" class="text-3xl sm:text-4xl font-black text-emerald-900 tabular-nums mt-1 leading-none">
+              <p id="stat-registered" class="text-2xl sm:text-4xl font-black text-emerald-900 tabular-nums mt-1 leading-none">
                 82
               </p>
               <p class="text-[10px] sm:text-[11px] font-semibold text-emerald-700/80 mt-1.5">peserta</p>
             </div>
 
-            <div id="remaining-card" class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50 to-amber-50/40 border border-amber-200/90 p-3.5 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
-              <p id="remaining-label" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+            <div id="remaining-card" class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50 to-amber-50/40 border border-amber-200/90 px-2 py-3 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
+              <p id="remaining-label" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-amber-800 whitespace-nowrap">
                 Sisa Kuota
               </p>
-              <p id="stat-remaining" class="text-3xl sm:text-4xl font-black text-amber-900 tabular-nums mt-1 leading-none">
+              <p id="stat-remaining" class="text-2xl sm:text-4xl font-black text-amber-900 tabular-nums mt-1 leading-none">
                 68
               </p>
               <p id="remaining-sub" class="text-[10px] sm:text-[11px] font-semibold text-amber-800/80 mt-1.5">lagi penuh</p>
             </div>
 
-            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200/90 p-3.5 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
-              <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
-                Target Kuota
+            <div class="relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200/90 px-2 py-3 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm">
+              <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-slate-500 whitespace-nowrap">
+                Target
               </p>
-              <p id="stat-quota" class="text-3xl sm:text-4xl font-black text-slate-900 tabular-nums mt-1 leading-none">
+              <p id="stat-quota" class="text-2xl sm:text-4xl font-black text-slate-900 tabular-nums mt-1 leading-none">
                 150
               </p>
               <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-1.5">maksimal</p>
@@ -413,9 +428,9 @@
 
           <!-- Progress Bar Penuh Beranimasi -->
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-xs font-bold gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs font-bold">
               <span id="bar-caption-left" class="text-slate-700">
-                Sudah terdaftar <strong id="inline-reg" class="text-emerald-800">82</strong> dari <strong
+                Terdaftar <strong id="inline-reg" class="text-emerald-800">82</strong> dari <strong
                   id="inline-quota">150</strong> peserta
               </span>
               <span id="bar-caption-right" class="text-amber-700 font-extrabold text-right">
@@ -468,9 +483,9 @@
         <div
           class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-emerald-800/40 islamic-pattern-light">
           <div class="relative z-10 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-300 flex items-center justify-center">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-300 flex items-center justify-center shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -482,27 +497,27 @@
                   <p class="text-xs sm:text-sm font-bold text-white">Menuju Hari Pelaksanaan</p>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-xs font-extrabold text-amber-300 shrink-0">
+              <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-[11px] sm:text-xs font-extrabold text-amber-300 shrink-0">
                 Sabtu, 26 Des 2026
               </span>
             </div>
 
-            <div class="grid grid-cols-4 gap-2.5 text-center">
-              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-3 px-2">
-                <p id="cd-days" class="text-2xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
-                <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Hari</p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-2.5 text-center">
+              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-2.5 px-1.5 sm:py-3 sm:px-2">
+                <p id="cd-days" class="text-xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Hari</p>
               </div>
-              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-3 px-2">
-                <p id="cd-hours" class="text-2xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
-                <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Jam</p>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-2.5 px-1.5 sm:py-3 sm:px-2">
+                <p id="cd-hours" class="text-xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Jam</p>
               </div>
-              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-3 px-2">
-                <p id="cd-mins" class="text-2xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
-                <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Menit</p>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 py-2.5 px-1.5 sm:py-3 sm:px-2">
+                <p id="cd-mins" class="text-xl sm:text-3xl font-black tabular-nums text-white leading-none">--</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-emerald-200 font-bold mt-1.5">Menit</p>
               </div>
-              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/25 py-3 px-2">
-                <p id="cd-secs" class="text-2xl sm:text-3xl font-black tabular-nums text-amber-300 leading-none">--</p>
-                <p class="text-[10px] uppercase tracking-wider text-amber-200/90 font-bold mt-1.5">Detik</p>
+              <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/25 py-2.5 px-1.5 sm:py-3 sm:px-2">
+                <p id="cd-secs" class="text-xl sm:text-3xl font-black tabular-nums text-amber-300 leading-none">--</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-amber-200/90 font-bold mt-1.5">Detik</p>
               </div>
             </div>
           </div>
@@ -511,7 +526,7 @@
     </section>
 
     <!-- ALUR PENDAFTARAN MUDAH (3 LANGKAH) -->
-    <section id="alur" class="reveal-section bg-white/90 backdrop-blur-sm rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-20">
+    <section id="alur" class="reveal-section bg-white/90 backdrop-blur-sm rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Cara Mendaftar</p>
@@ -557,7 +572,7 @@
     </section>
 
     <!-- DETAIL JADWAL, LOKASI & CHECKLIST PERSYARATAN -->
-    <section id="info" class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-6 scroll-mt-20">
+    <section id="info" class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-6 scroll-mt-28">
       <!-- Jadwal & Lokasi -->
       <div class="md:col-span-7 bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5">
         <div>
@@ -626,7 +641,7 @@
             </div>
           </div>
           <a href="https://maps.app.goo.gl/9w5aLQwH9CA8tmaY6" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shrink-0 shadow-sm transition">
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white text-xs font-extrabold shrink-0 shadow-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
             </svg>
@@ -636,7 +651,7 @@
       </div>
 
       <!-- Checklist Persyaratan Interaktif -->
-      <div class="md:col-span-5 bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 flex flex-col justify-between space-y-5">
+      <div id="syarat" class="md:col-span-5 bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 flex flex-col justify-between space-y-5 scroll-mt-28">
         <div class="space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -701,7 +716,7 @@
     </section>
 
     <!-- KONTAK LANGSUNG ADMIN 1 & ADMIN 2 -->
-    <section id="kontak-admin" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-20">
+    <section id="kontak-admin" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-28">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Layanan Cepat</p>
@@ -722,29 +737,32 @@
         <a id="card-wa-admin1"
           href="https://wa.me/6283111659962?text=Halo%20Bu%20Tia%2C%20saya%20ingin%20mendaftar%20Khitan%20Massal."
           target="_blank" rel="noopener noreferrer"
-          class="wa-daftar-link group flex items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl border-2 border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 to-white hover:from-emerald-600 hover:to-emerald-700 hover:border-emerald-600 hover:shadow-glow hover:-translate-y-0.5 transition-all">
+          class="wa-daftar-link group flex flex-col justify-between gap-4 p-4 sm:p-5 rounded-2xl border-2 border-emerald-200/90 bg-gradient-to-br from-emerald-50/80 to-white hover:from-emerald-600 hover:to-emerald-700 hover:border-emerald-600 hover:shadow-glow active:scale-[0.99] transition-all">
           <div class="flex items-center gap-3.5 min-w-0">
             <div
               class="relative w-12 h-12 rounded-2xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-700 flex items-center justify-center font-black text-base shrink-0 shadow-sm transition">
               1
               <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white"></span>
             </div>
-            <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wide text-emerald-700 group-hover:text-emerald-100">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 group-hover:text-emerald-100">
                 Admin Pendaftaran 1
               </p>
-              <p id="card-admin1-name" class="text-base sm:text-lg font-extrabold text-slate-950 group-hover:text-white truncate">
+              <p id="card-admin1-name" class="text-lg font-black text-slate-950 group-hover:text-white leading-tight mt-0.5">
                 Bu Tia
               </p>
               <p id="card-admin1-phone"
-                class="text-xs font-mono font-semibold text-slate-600 group-hover:text-emerald-50">
+                class="text-xs sm:text-[13px] font-mono font-bold text-slate-600 group-hover:text-emerald-50 whitespace-nowrap mt-0.5">
                 0831-1165-9962
               </p>
             </div>
           </div>
           <span
-            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 text-xs font-extrabold shrink-0 shadow-sm transition">
-            <span>Chat WA</span>
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 text-xs font-extrabold shadow-sm transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.019c0 1.766.462 3.49 1.339 5.008L2 22l5.107-1.339a9.98 9.98 0 004.924 1.258h.004c5.524 0 10.02-4.494 10.02-10.02C22.055 6.494 17.556 2 12.031 2zm5.839 14.234c-.246.693-1.441 1.326-1.994 1.409-.506.076-1.148.107-1.852-.116-.427-.135-.977-.317-1.678-.62-2.953-1.275-4.881-4.265-5.029-4.462-.147-.197-1.2-1.597-1.2-3.046 0-1.45.758-2.163 1.028-2.457.27-.294.59-.368.786-.368.197 0 .393.002.565.01.181.009.424-.069.663.505.246.59.835 2.039.909 2.187.074.148.123.32.025.516-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.148.148-.301.309-.13.604.172.295.764 1.26 1.64 2.041 1.127 1.004 2.078 1.315 2.373 1.462.295.148.467.123.639-.074.172-.197.737-.86.933-1.155.197-.295.393-.246.663-.148.27.098 1.719.811 2.014.958.295.148.491.221.565.344.074.123.074.713-.172 1.406z" />
+            </svg>
+            <span>Chat WhatsApp Sekarang</span>
             <span class="group-hover:translate-x-0.5 transition-transform">→</span>
           </span>
         </a>
@@ -752,28 +770,31 @@
         <a id="card-wa-admin2"
           href="https://wa.me/6281336946176?text=Halo%20Bu%20Laila%2C%20saya%20ingin%20mendaftar%20Khitan%20Massal."
           target="_blank" rel="noopener noreferrer"
-          class="wa-daftar-link group flex items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl border-2 border-teal-200/90 bg-gradient-to-br from-teal-50/80 to-white hover:from-teal-600 hover:to-teal-700 hover:border-teal-600 hover:shadow-glow hover:-translate-y-0.5 transition-all">
+          class="wa-daftar-link group flex flex-col justify-between gap-4 p-4 sm:p-5 rounded-2xl border-2 border-teal-200/90 bg-gradient-to-br from-teal-50/80 to-white hover:from-teal-600 hover:to-teal-700 hover:border-teal-600 hover:shadow-glow active:scale-[0.99] transition-all">
           <div class="flex items-center gap-3.5 min-w-0">
             <div
               class="relative w-12 h-12 rounded-2xl bg-teal-700 group-hover:bg-white text-white group-hover:text-teal-700 flex items-center justify-center font-black text-base shrink-0 shadow-sm transition">
               2
               <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-teal-400 border-2 border-white"></span>
             </div>
-            <div class="min-w-0">
-              <p class="text-[11px] font-bold uppercase tracking-wide text-teal-700 group-hover:text-teal-100">
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 group-hover:text-teal-100">
                 Admin Pendaftaran 2
               </p>
-              <p id="card-admin2-name" class="text-base sm:text-lg font-extrabold text-slate-950 group-hover:text-white truncate">
+              <p id="card-admin2-name" class="text-lg font-black text-slate-950 group-hover:text-white leading-tight mt-0.5">
                 Bu Laila
               </p>
-              <p id="card-admin2-phone" class="text-xs font-mono font-semibold text-slate-600 group-hover:text-teal-50">
+              <p id="card-admin2-phone" class="text-xs sm:text-[13px] font-mono font-bold text-slate-600 group-hover:text-teal-50 whitespace-nowrap mt-0.5">
                 0813-3694-6176
               </p>
             </div>
           </div>
           <span
-            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-teal-700 group-hover:bg-white text-white group-hover:text-teal-800 text-xs font-extrabold shrink-0 shadow-sm transition">
-            <span>Chat WA</span>
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 group-hover:bg-white text-white group-hover:text-teal-800 text-xs font-extrabold shadow-sm transition">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.019c0 1.766.462 3.49 1.339 5.008L2 22l5.107-1.339a9.98 9.98 0 004.924 1.258h.004c5.524 0 10.02-4.494 10.02-10.02C22.055 6.494 17.556 2 12.031 2zm5.839 14.234c-.246.693-1.441 1.326-1.994 1.409-.506.076-1.148.107-1.852-.116-.427-.135-.977-.317-1.678-.62-2.953-1.275-4.881-4.265-5.029-4.462-.147-.197-1.2-1.597-1.2-3.046 0-1.45.758-2.163 1.028-2.457.27-.294.59-.368.786-.368.197 0 .393.002.565.01.181.009.424-.069.663.505.246.59.835 2.039.909 2.187.074.148.123.32.025.516-.098.197-.148.32-.295.492-.147.172-.31.384-.442.516-.148.148-.301.309-.13.604.172.295.764 1.26 1.64 2.041 1.127 1.004 2.078 1.315 2.373 1.462.295.148.467.123.639-.074.172-.197.737-.86.933-1.155.197-.295.393-.246.663-.148.27.098 1.719.811 2.014.958.295.148.491.221.565.344.074.123.074.713-.172 1.406z" />
+            </svg>
+            <span>Chat WhatsApp Sekarang</span>
             <span class="group-hover:translate-x-0.5 transition-transform">→</span>
           </span>
         </a>
@@ -837,26 +858,32 @@
   </footer>
 
   <!-- STICKY BOTTOM CTA BAR KHUSUS MOBILE -->
-  <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-xl border-t border-emerald-100 px-4 py-3 shadow-2xl">
+  <div class="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-xl border-t border-emerald-100 px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_-10px_rgba(6,78,59,0.16)]">
     <div class="flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <p id="mobile-bar-title" class="text-xs font-extrabold text-slate-950 truncate">
-          Terdaftar 82 / 150
-        </p>
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+          <p id="mobile-bar-title" class="text-xs font-extrabold text-slate-950 truncate">
+            Terdaftar 82 / 150
+          </p>
+        </div>
         <p id="mobile-bar-sub" class="text-[11px] font-bold text-amber-700 truncate">
           Sisa 68 kuota lagi!
         </p>
       </div>
       <button type="button" id="btn-mobile-daftar"
-        class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-xs font-extrabold shadow-md shrink-0 cursor-pointer transition">
+        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 active:scale-95 text-white text-xs font-extrabold shadow-md shrink-0 cursor-pointer transition">
         Daftar Gratis
       </button>
     </div>
   </div>
 
-  <!-- MODAL PILIH ADMIN 1 ATAU ADMIN 2 -->
-  <div id="daftar-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl border border-emerald-100 shadow-2xl overflow-hidden closed-reveal">
+  <!-- MODAL PILIH ADMIN 1 ATAU ADMIN 2 (BOTTOM SHEET DI MOBILE) -->
+  <div id="daftar-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl border border-emerald-100 shadow-2xl overflow-hidden closed-reveal pb-[env(safe-area-inset-bottom)]">
+      <div class="sm:hidden pt-2.5 pb-1 flex justify-center bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700">
+        <span class="w-10 h-1 rounded-full bg-white/35"></span>
+      </div>
       <div class="px-5 py-4 bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white flex items-center justify-between islamic-pattern-light">
         <div>
           <h3 class="text-base font-extrabold">Pilih Admin Pendaftaran</h3>
@@ -865,29 +892,29 @@
           </p>
         </div>
         <button type="button" id="btn-close-modal" aria-label="Tutup"
-          class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition">
+          class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer transition shrink-0">
           ✕
         </button>
       </div>
 
-      <div class="p-5 space-y-3">
+      <div class="p-4 sm:p-5 space-y-3">
         <a id="modal-wa-admin1"
           href="https://wa.me/6283111659962?text=Halo%20Bu%20Tia%2C%20saya%20ingin%20mendaftar%20Khitan%20Massal."
           target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition group">
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 hover:bg-emerald-600 hover:border-emerald-600 hover:text-white active:scale-[0.99] transition group">
           <div>
-            <p class="text-[11px] font-bold text-emerald-700 group-hover:text-emerald-100">
-              Admin 1
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 group-hover:text-emerald-100">
+              Admin Pendaftaran 1
             </p>
-            <p id="modal-admin1-name" class="text-base font-extrabold text-slate-950 group-hover:text-white">
+            <p id="modal-admin1-name" class="text-base font-black text-slate-950 group-hover:text-white">
               Bu Tia
             </p>
-            <p id="modal-admin1-phone" class="text-xs font-mono text-slate-600 group-hover:text-emerald-50">
+            <p id="modal-admin1-phone" class="text-xs font-mono font-bold text-slate-600 group-hover:text-emerald-50 whitespace-nowrap">
               0831-1165-9962
             </p>
           </div>
           <span
-            class="px-3.5 py-2 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 text-xs font-extrabold transition">
+            class="w-full sm:w-auto text-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-emerald-700 group-hover:bg-white text-white group-hover:text-emerald-800 text-xs font-extrabold whitespace-nowrap transition">
             Chat Sekarang →
           </span>
         </a>
@@ -895,20 +922,20 @@
         <a id="modal-wa-admin2"
           href="https://wa.me/6281336946176?text=Halo%20Bu%20Laila%2C%20saya%20ingin%20mendaftar%20Khitan%20Massal."
           target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-teal-200 bg-teal-50/70 hover:bg-teal-600 hover:border-teal-600 hover:text-white transition group">
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border-2 border-teal-200 bg-teal-50/70 hover:bg-teal-600 hover:border-teal-600 hover:text-white active:scale-[0.99] transition group">
           <div>
-            <p class="text-[11px] font-bold text-teal-700 group-hover:text-teal-100">
-              Admin 2
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 group-hover:text-teal-100">
+              Admin Pendaftaran 2
             </p>
-            <p id="modal-admin2-name" class="text-base font-extrabold text-slate-950 group-hover:text-white">
+            <p id="modal-admin2-name" class="text-base font-black text-slate-950 group-hover:text-white">
               Bu Laila
             </p>
-            <p id="modal-admin2-phone" class="text-xs font-mono text-slate-600 group-hover:text-teal-50">
+            <p id="modal-admin2-phone" class="text-xs font-mono font-bold text-slate-600 group-hover:text-teal-50 whitespace-nowrap">
               0813-3694-6176
             </p>
           </div>
           <span
-            class="px-3.5 py-2 rounded-xl bg-teal-700 group-hover:bg-white text-white group-hover:text-teal-800 text-xs font-extrabold transition">
+            class="w-full sm:w-auto text-center px-3.5 py-2.5 sm:py-2 rounded-xl bg-teal-700 group-hover:bg-white text-white group-hover:text-teal-800 text-xs font-extrabold whitespace-nowrap transition">
             Chat Sekarang →
           </span>
         </a>
@@ -1080,7 +1107,7 @@
           capRight.className = "text-rose-700 font-extrabold text-right";
 
           navPill.className =
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-extrabold shadow-sm";
+            "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] sm:text-[11px] font-extrabold shadow-sm";
           navPill.innerHTML =
             '<span class="w-2 h-2 rounded-full bg-rose-500"></span><span>DITUTUP</span>';
 
@@ -1109,7 +1136,7 @@
           mobileSub.textContent = isFull ? "Kuota sudah penuh" : "Pendaftaran ditutup admin";
           mobileSub.className = "text-[11px] font-bold text-rose-600 truncate";
 
-          remCard.className = "relative overflow-hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 sm:p-4";
+          remCard.className = "relative overflow-hidden rounded-2xl bg-rose-50 border border-rose-200 px-2 py-3 sm:p-4";
         } else {
           var isLow = rem <= 20;
           if (isLow) {
@@ -1123,7 +1150,7 @@
           }
 
           navPill.className =
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[11px] font-extrabold shadow-sm";
+            "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[10px] sm:text-[11px] font-extrabold shadow-sm";
           navPill.innerHTML =
             '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>DIBUKA</span>';
 
@@ -1143,7 +1170,7 @@
           mobileSub.className = "text-[11px] font-bold text-amber-700 truncate";
 
           remCard.className =
-            "relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50 to-amber-50/40 border border-amber-200/90 p-3.5 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm";
+            "relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-50 to-amber-50/40 border border-amber-200/90 px-2 py-3 sm:p-4 transition hover:-translate-y-0.5 hover:shadow-sm";
         }
 
         // Update kontak Admin 1 & Admin 2 + template WA simpel
