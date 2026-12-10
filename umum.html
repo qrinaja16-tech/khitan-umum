@@ -208,30 +208,97 @@
         <a href="#persiapan" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Persiapan</a>
         <a href="#galeri" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Galeri</a>
         <a href="#kontak-admin" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Panitia</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <span id="nav-status-pill"
           class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-[10px] sm:text-[11px] font-extrabold shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>DIBUKA</span>
         </span>
-      </div>
-    </div>
 
-    <!-- Mobile Quick Jump Nav -->
-    <div class="md:hidden border-t border-emerald-100/70 bg-white/75">
-      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-bold text-slate-600">
-        <a href="#kuota" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 whitespace-nowrap shrink-0 active:scale-95 transition">Kuota Live</a>
-        <a href="#form-daftar" class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/70 whitespace-nowrap shrink-0 active:scale-95 transition">Form WA</a>
-        <a href="#info" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Lokasi &amp; Peta</a>
-        <a href="#syarat" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Syarat</a>
-        <a href="#persiapan" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Persiapan</a>
-        <a href="#galeri" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Galeri 2025</a>
-        <a href="#kontak-admin" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Kontak</a>
+        <!-- Tombol Titik 3 (Mobile Dropdown Menu) -->
+        <button
+          type="button"
+          id="btn-mobile-menu"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          class="md:hidden w-9 h-9 rounded-xl border border-slate-200/90 bg-white hover:bg-emerald-50 active:scale-95 text-slate-800 flex items-center justify-center transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="18.5" r="2" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- MOBILE DROPDOWN MENU (ALA MENU BERSIH VERTIKAL) -->
+  <div id="mobile-nav-backdrop" class="hidden md:hidden fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[2px]">
+    <div
+      id="mobile-nav-panel"
+      class="closed-reveal fixed inset-x-3 top-3 bg-white rounded-3xl border border-slate-200/90 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col"
+    >
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-sm ring-1 ring-emerald-200 shrink-0 overflow-hidden">
+            <img src="./logo-alfatih.jpg" alt="Logo Al Fatih" class="w-full h-full object-contain rounded-lg" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-black tracking-tight text-slate-950 truncate">
+              Al Fatih <span class="text-emerald-700">Khitan Massal</span>
+            </p>
+            <p class="text-[10px] font-semibold text-slate-500 truncate">
+              Menu Navigasi Cepat
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btn-close-mobile-menu"
+          aria-label="Tutup menu navigasi"
+          class="w-9 h-9 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-950 active:scale-95 flex items-center justify-center transition cursor-pointer shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Menu Mobile" class="p-3 overflow-y-auto divide-y divide-slate-100/80">
+        <a href="#kuota" class="mobile-nav-link flex items-center justify-between px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          <span>Kuota Live</span>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Real-time</span>
+        </a>
+        <a href="#form-daftar" class="mobile-nav-link flex items-center justify-between px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          <span>Form Daftar WA</span>
+          <span class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Cepat</span>
+        </a>
+        <a href="#info" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          Jadwal &amp; Lokasi Peta
+        </a>
+        <a href="#syarat" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          Persyaratan Pendaftaran
+        </a>
+        <a href="#persiapan" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          Panduan Persiapan
+        </a>
+        <a href="#galeri" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          Galeri Dokumentasi 2025
+        </a>
+        <a href="#kontak-admin" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          Hubungi Panitia
+        </a>
+        <a href="#faq" class="mobile-nav-link block px-3 py-3.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:bg-emerald-50 hover:text-emerald-800 transition">
+          FAQ
+        </a>
+      </nav>
+    </div>
+  </div>
 
   <!-- HERO INTRO STRIP -->
   <div class="relative overflow-hidden border-b border-emerald-100/70 bg-gradient-to-b from-white/75 to-transparent islamic-pattern">
@@ -1047,7 +1114,7 @@
     </section>
 
     <!-- FAQ SINGKAT ORANG TUA -->
-    <section class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-4">
+    <section id="faq" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-4 scroll-mt-24">
       <div>
         <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Bantuan &amp; Informasi</p>
         <h2 class="text-lg sm:text-xl font-black text-slate-950 tracking-tight">
@@ -1802,10 +1869,48 @@
         });
       }
 
+      // Mobile Dropdown Menu (Tombol Titik 3)
+      var btnMobileMenu = document.getElementById("btn-mobile-menu");
+      var btnCloseMobileMenu = document.getElementById("btn-close-mobile-menu");
+      var mobileNavBackdrop = document.getElementById("mobile-nav-backdrop");
+      var mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function openMobileMenu() {
+        if (!mobileNavBackdrop) return;
+        mobileNavBackdrop.classList.remove("hidden");
+        if (btnMobileMenu) btnMobileMenu.setAttribute("aria-expanded", "true");
+      }
+      function closeMobileMenu() {
+        if (!mobileNavBackdrop) return;
+        mobileNavBackdrop.classList.add("hidden");
+        if (btnMobileMenu) btnMobileMenu.setAttribute("aria-expanded", "false");
+      }
+      if (btnMobileMenu) {
+        btnMobileMenu.addEventListener("click", function () {
+          if (mobileNavBackdrop && mobileNavBackdrop.classList.contains("hidden")) {
+            openMobileMenu();
+          } else {
+            closeMobileMenu();
+          }
+        });
+      }
+      if (btnCloseMobileMenu) {
+        btnCloseMobileMenu.addEventListener("click", closeMobileMenu);
+      }
+      if (mobileNavBackdrop) {
+        mobileNavBackdrop.addEventListener("click", function (e) {
+          if (e.target === mobileNavBackdrop) closeMobileMenu();
+        });
+      }
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           closeModal();
           closePosterModal();
+          closeMobileMenu();
         }
       });
 
