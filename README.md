@@ -14,4 +14,4 @@ git push -u origin main
 ```
 
 Lalu import repository tersebut di Vercel (Framework Preset: **Other** / Static, Root Directory: `.`) — langsung online!
-Status buka/tutup pendaftaran, jumlah terdaftar (82/150), kontak WhatsApp Admin 1 & 2, serta statistik kunjungan otomatis tersinkron ke dashboard Admin utama (`https://khitan-massal.vercel.app/admin`).
+Status buka/tutup pendaftaran, jumlah terdaftar (82/150), kontak WhatsApp Admin 1 & 2, serta statistik kunjungan otomatis tersinkron ke dashboard Admin utama (`https://adverta-khitan.vercel.app/admin`).

@@ -1254,7 +1254,7 @@
   <script>
     (function () {
       // Backend API utama (otomatis deteksi localhost saat tes lokal, dan production Vercel saat online)
-      var PROD_API_BASE = "https://khitan-massal.vercel.app";
+      var PROD_API_BASE = "https://adverta-khitan.vercel.app";
       var isLocal =
         location.protocol === "file:" ||
         location.hostname === "localhost" ||
@@ -1462,8 +1462,16 @@
 
         var btnF1 = document.getElementById("btn-form-wa1");
         var btnF2 = document.getElementById("btn-form-wa2");
-        if (btnF1) btnF1.disabled = !open;
-        if (btnF2) btnF2.disabled = !open;
+        if (btnF1) {
+          btnF1.disabled = !open;
+          btnF1.classList.toggle("opacity-50", !open);
+          btnF1.classList.toggle("cursor-not-allowed", !open);
+        }
+        if (btnF2) {
+          btnF2.disabled = !open;
+          btnF2.classList.toggle("opacity-50", !open);
+          btnF2.classList.toggle("cursor-not-allowed", !open);
+        }
 
         // Indikator antusiasme / total pengunjung (bila tersedia dari API)
         var vCount = Number(data.visitCount || data.visits || data.totalVisits || data.views || 0);
@@ -1518,7 +1526,19 @@
       }
 
       function trackVisit() {
-        fetchWithFallback("/api/umum/visit", { method: "POST" }).catch(function () {});
+        fetchWithFallback("/api/umum/visit", { method: "POST" })
+          .then(function (res) { return res.json(); })
+          .then(function (json) {
+            if (json && Number(json.visits) > 0) {
+              var vBadge = document.getElementById("visitor-badge");
+              var vText = document.getElementById("visitor-count-text");
+              if (vBadge && vText) {
+                vText.textContent = Number(json.visits).toLocaleString("id-ID") + " dilihat";
+                vBadge.classList.remove("hidden");
+              }
+            }
+          })
+          .catch(function () {});
       }
 
       // Countdown menuju Sabtu, 26 Desember 2026 08:00 WIB
