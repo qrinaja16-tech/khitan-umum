@@ -1,0 +1,17 @@
+{
+  "name": "Khitan Massal Gratis — Yayasan Cahaya Teladan Al Fatih",
+  "short_name": "Khitan Al Fatih",
+  "description": "Pendaftaran Khitan Massal Gratis (Dibuka Untuk Umum) — Sabtu, 26 Desember 2026 di Yayasan Cahaya Teladan Al Fatih, Paiton, Probolinggo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3fbf7",
+  "theme_color": "#047857",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

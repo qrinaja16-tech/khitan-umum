@@ -28,6 +28,12 @@
     content="Sabtu, 26 Desember 2026 • Yayasan Cahaya Teladan Al Fatih, Paiton, Probolinggo. Cek sisa kuota & daftar langsung via WhatsApp panitia!" />
   <meta name="twitter:image" content="https://khitan-massal.vercel.app/og-khitan-massal.jpg" />
 
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#047857" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
@@ -197,8 +203,10 @@
 
       <nav class="hidden md:flex items-center gap-1 text-xs font-bold text-slate-600">
         <a href="#kuota" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Kuota</a>
-        <a href="#alur" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Alur</a>
-        <a href="#info" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Jadwal &amp; Syarat</a>
+        <a href="#form-daftar" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Form WA</a>
+        <a href="#info" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Jadwal</a>
+        <a href="#persiapan" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Persiapan</a>
+        <a href="#galeri" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Galeri</a>
         <a href="#kontak-admin" class="px-3 py-1.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-800 transition">Panitia</a>
       </nav>
 
@@ -215,10 +223,12 @@
     <div class="md:hidden border-t border-emerald-100/70 bg-white/75">
       <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-bold text-slate-600">
         <a href="#kuota" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 whitespace-nowrap shrink-0 active:scale-95 transition">Kuota Live</a>
-        <a href="#alur" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Cara Daftar</a>
-        <a href="#info" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Jadwal &amp; Lokasi</a>
+        <a href="#form-daftar" class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/70 whitespace-nowrap shrink-0 active:scale-95 transition">Form WA</a>
+        <a href="#info" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Lokasi &amp; Peta</a>
         <a href="#syarat" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Syarat</a>
-        <a href="#kontak-admin" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Kontak Admin</a>
+        <a href="#persiapan" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Persiapan</a>
+        <a href="#galeri" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Galeri 2025</a>
+        <a href="#kontak-admin" class="px-3 py-1 rounded-full bg-slate-100/90 text-slate-700 whitespace-nowrap shrink-0 active:scale-95 transition">Kontak</a>
       </div>
     </div>
   </header>
@@ -449,16 +459,25 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
               <p id="quota-urgency-note">
                 Pendaftaran dibuka mulai <strong class="text-slate-700">11 Oktober</strong> hingga kuota terpenuhi.
               </p>
-              <span class="hidden sm:inline-flex items-center gap-1 text-emerald-700 font-semibold shrink-0">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                Sinkron Otomatis
-              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="visitor-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[10px] font-extrabold">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span id="visitor-count-text">0 dilihat</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  Sinkron Otomatis
+                </span>
+              </div>
             </div>
           </div>
 
@@ -520,9 +539,81 @@
                 <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-amber-200/90 font-bold mt-1.5">Detik</p>
               </div>
             </div>
+
+            <!-- Simpan ke Kalender -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Khitan+Massal+Gratis+-+Yayasan+Cahaya+Teladan+Al+Fatih&dates=20261226T010000Z/20261226T050000Z&details=Pelaksanaan+Khitan+Massal+Gratis+Yayasan+Cahaya+Teladan+Al+Fatih.+Jangan+lupa+membawa+Fotokopi+KK%2C+KTP+Orang+Tua%2C+dan+Akta+Kelahiran+(jika+ada).&location=Yayasan+Cahaya+Teladan+Al+Fatih%2C+Jl.+SMU+depan+Perum+Mega+Sakinah%2C+Desa+Sukodadi%2C+Paiton%2C+Probolinggo"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-[11px] sm:text-xs font-bold active:scale-95 transition">
+                <svg class="w-3.5 h-3.5 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="truncate">Google Calendar</span>
+              </a>
+              <button type="button" id="btn-download-ics"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-amber-100 text-[11px] sm:text-xs font-bold active:scale-95 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+                </svg>
+                <span class="truncate">Simpan Pengingat</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- FORM MINI PRA-DAFTAR OTOMATIS KE WHATSAPP -->
+    <section id="form-daftar" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Pendaftaran Cepat</p>
+          <h2 class="text-lg sm:text-xl font-black text-slate-950 tracking-tight">
+            Form Pra-Daftar Otomatis ke WhatsApp
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Isi data singkat di bawah ini agar pesan pendaftaran Anda langsung rapi saat dikirim ke panitia.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto">
+          ⚡ Praktis &amp; Tanpa Ribet
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="space-y-1">
+          <label for="f-nama-anak" class="block text-xs font-extrabold text-slate-700">Nama Lengkap Anak <span class="text-rose-500">*</span></label>
+          <input type="text" id="f-nama-anak" placeholder="Contoh: Ahmad Fauzan"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium transition" />
+        </div>
+        <div class="space-y-1">
+          <label for="f-usia-anak" class="block text-xs font-extrabold text-slate-700">Usia Anak (Tahun)</label>
+          <input type="number" id="f-usia-anak" min="1" max="20" inputmode="numeric" placeholder="Contoh: 7"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium transition" />
+        </div>
+        <div class="space-y-1">
+          <label for="f-nama-ortu" class="block text-xs font-extrabold text-slate-700">Nama Orang Tua / Wali <span class="text-rose-500">*</span></label>
+          <input type="text" id="f-nama-ortu" placeholder="Contoh: Ibu Siti Aminah"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium transition" />
+        </div>
+        <div class="space-y-1">
+          <label for="f-alamat" class="block text-xs font-extrabold text-slate-700">Alamat / Desa / Kecamatan <span class="text-rose-500">*</span></label>
+          <input type="text" id="f-alamat" placeholder="Contoh: Desa Sukodadi, Paiton"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm font-medium transition" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button type="button" id="btn-form-wa1"
+          class="btn-shine w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Kirim ke Admin 1 (<span id="form-admin1-name">Bu Tia</span>) →</span>
+        </button>
+        <button type="button" id="btn-form-wa2"
+          class="btn-shine w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Kirim ke Admin 2 (<span id="form-admin2-name">Bu Laila</span>) →</span>
+        </button>
+      </div>
+      <p id="form-error-msg" class="hidden text-xs font-bold text-rose-600 text-center"></p>
     </section>
 
     <!-- ALUR PENDAFTARAN MUDAH (3 LANGKAH) -->
@@ -618,35 +709,46 @@
           </div>
         </div>
 
-        <div
-          class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div class="space-y-0.5">
-              <p class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
-                Tempat &amp; Lokasi Khitan
-              </p>
-              <p class="text-sm sm:text-base font-extrabold text-slate-950">
-                Yayasan Cahaya Teladan Al Fatih
-              </p>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Jl. SMU depan Perum Mega Sakinah, Desa Sukodadi, Paiton, Probolinggo
-              </p>
-            </div>
+        <div class="rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/40 border border-slate-200/90 overflow-hidden">
+          <!-- Embed Google Maps Interaktif -->
+          <div class="w-full h-44 sm:h-48 bg-emerald-50 border-b border-slate-200/80 relative">
+            <iframe
+              title="Peta Lokasi Yayasan Cahaya Teladan Al Fatih"
+              src="https://maps.google.com/maps?q=Yayasan%20Cahaya%20Teladan%20Al%20Fatih%20Sukodadi%20Paiton%20Probolinggo&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
           </div>
-          <a href="https://maps.app.goo.gl/9w5aLQwH9CA8tmaY6" target="_blank" rel="noopener noreferrer"
-            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white text-xs font-extrabold shrink-0 shadow-sm transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-            </svg>
-            <span>Buka Google Maps</span>
-          </a>
+          <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="space-y-0.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
+                  Tempat &amp; Lokasi Khitan
+                </p>
+                <p class="text-sm sm:text-base font-extrabold text-slate-950">
+                  Yayasan Cahaya Teladan Al Fatih
+                </p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Jl. SMU depan Perum Mega Sakinah, Desa Sukodadi, Paiton, Probolinggo
+                </p>
+              </div>
+            </div>
+            <a href="https://maps.app.goo.gl/9w5aLQwH9CA8tmaY6" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.98] text-white text-xs font-extrabold shrink-0 shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span>Buka Google Maps</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -711,6 +813,113 @@
           <p id="checklist-status" class="text-xs font-semibold text-slate-600">
             0 dari 3 berkas ditandai siap
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANDUAN PERSIAPAN ANAK SEBELUM KHITAN -->
+    <section id="persiapan" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-28">
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Tips Orang Tua</p>
+        <h2 class="text-lg sm:text-xl font-black text-slate-950 tracking-tight">
+          Panduan Persiapan Anak Sebelum Khitan
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Agar putra tercinta lebih tenang, nyaman, dan siap saat hari pelaksanaan:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+          <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 text-base">🍽️</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-950">Sarapan Cukup &amp; Bergizi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
+              Pastikan anak sudah sarapan dan minum cukup air sebelum berangkat agar tubuh bugar dan tidak lemas.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/60 border border-amber-100">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 text-base">💛</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-950">Semangati &amp; Tenangkan Anak</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
+              Beri pengertian positif bahwa khitan membuat anak makin hebat, berani, dan sehat. Hindari menakut-nakuti.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-teal-50/60 border border-teal-100">
+          <span class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 text-base">👕</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-950">Pakaian Longgar &amp; Nyaman</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
+              Kenakan baju yang longgar, mudah dilepas, serta siapkan sarung bersih untuk kenyamanan setelah khitan.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/90">
+          <span class="w-9 h-9 rounded-xl bg-slate-800 text-white flex items-center justify-center shrink-0 text-base">📄</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-950">Bawa Berkas Persyaratan</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
+              Jangan lupa membawa Fotokopi KK, Fotokopi KTP Orang Tua, dan Fotokopi Akta Kelahiran (jika ada).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI DOKUMENTASI KHITAN MASSAL 2025 -->
+    <section id="galeri" class="reveal-section bg-white rounded-3xl border border-emerald-100/90 shadow-soft p-5 sm:p-7 space-y-5 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Dokumentasi Sebelumnya</p>
+          <h2 class="text-lg sm:text-xl font-black text-slate-950 tracking-tight">
+            Momen Khitan Massal 2025
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Program sosial tahunan Yayasan Cahaya Teladan Al Fatih — <em>"Berani Sunat, Jadi Anak Hebat!"</em>
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
+          📸 21 Desember 2025
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-5 max-w-xs mx-auto md:max-w-none w-full">
+          <button type="button" id="btn-zoom-galeri1"
+            class="group/g block w-full relative overflow-hidden rounded-2xl border border-emerald-100 shadow-md cursor-zoom-in focus:outline-none">
+            <img src="./galeri-2025-1.jpg" alt="Dokumentasi Khitan Massal Yayasan Cahaya Teladan Al Fatih 21 Desember 2025"
+              class="w-full h-auto block object-cover transition duration-500 group-hover/g:scale-[1.03]" loading="lazy" />
+            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm text-white text-[10px] font-bold">
+              Ketuk Perbesar
+            </span>
+          </button>
+        </div>
+
+        <div class="md:col-span-7 space-y-3.5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50/80 to-white border border-emerald-100 space-y-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+              Terpercaya &amp; Berpengalaman
+            </p>
+            <h3 class="text-base sm:text-lg font-black text-slate-950">
+              Rutin Diselenggarakan Setiap Tahun untuk Masyarakat Umum
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Alhamdulillah, Khitan Massal Gratis Yayasan Cahaya Teladan Al Fatih telah berjalan lancar pada 21 Desember 2025 dengan dukungan penuh para panitia, tenaga medis, dan donatur. Tahun 2026 ini kembali dibuka untuk <strong>150 peserta</strong>!
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80">
+              <p class="text-xl font-black text-amber-900">100%</p>
+              <p class="text-[11px] font-bold text-amber-800">Gratis Tanpa Biaya</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-teal-50/80 border border-teal-200/80">
+              <p class="text-xl font-black text-teal-900">150</p>
+              <p class="text-[11px] font-bold text-teal-800">Kuota Peserta 2026</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -846,6 +1055,33 @@
         </details>
       </div>
     </section>
+
+    <!-- BAGIKAN KEBAIKAN KE GRUP WA RT & KELUARGA -->
+    <section class="reveal-section relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 text-white p-5 sm:p-7 shadow-lg islamic-pattern-light">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
+            💚 Tebar Manfaat
+          </span>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight">
+            Bagikan Info Ini ke Grup WA RT &amp; Keluarga
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/95 leading-relaxed">
+            Bantu tetangga, saudara, atau kerabat yang membutuhkan informasi Khitan Massal Gratis ini sebelum kuota 150 peserta penuh.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+          <button type="button" id="btn-share-grup-wa"
+            class="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-black shadow-md transition cursor-pointer whitespace-nowrap">
+            Bagikan ke Grup WA →
+          </button>
+          <button type="button" id="btn-copy-ajakan"
+            class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 text-white text-xs font-extrabold transition cursor-pointer whitespace-nowrap">
+            Salin Teks Ajakan
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-4 mt-10 pt-6 border-t border-emerald-100/80 text-center space-y-1.5">
@@ -947,23 +1183,23 @@
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX PERBESAR POSTER -->
+  <!-- MODAL LIGHTBOX PERBESAR GAMBAR -->
   <div id="poster-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative max-w-lg w-full closed-reveal flex flex-col items-center gap-3">
       <div class="w-full flex items-center justify-between text-white px-1">
-        <span class="text-xs font-bold text-emerald-200">Poster Resmi Khitan Massal Gratis</span>
-        <div class="flex items-center gap-2">
-          <a href="./poster-khitan-massal.jpg" download="Poster-Khitan-Massal-Gratis-Al-Fatih.jpg"
+        <span id="lightbox-title" class="text-xs font-bold text-emerald-200 truncate">Poster Resmi Khitan Massal Gratis</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lightbox-download" href="./poster-khitan-massal.jpg" download="Poster-Khitan-Massal-Gratis-Al-Fatih.jpg"
             class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-            Unduh Poster
+            Unduh
           </a>
-          <button type="button" id="btn-close-poster" aria-label="Tutup Poster"
+          <button type="button" id="btn-close-poster" aria-label="Tutup Gambar"
             class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition">
             ✕
           </button>
         </div>
       </div>
-      <img src="./poster-khitan-massal.jpg" alt="Poster Resmi Khitan Massal Gratis"
+      <img id="lightbox-img" src="./poster-khitan-massal.jpg" alt="Poster Resmi Khitan Massal Gratis"
         class="max-h-[82vh] w-auto rounded-2xl shadow-2xl border border-white/15" />
     </div>
   </div>
@@ -1181,6 +1417,24 @@
 
         document.getElementById("helper-admin1").textContent = a1.name;
         document.getElementById("helper-admin2").textContent = a2.name;
+        var fa1 = document.getElementById("form-admin1-name");
+        var fa2 = document.getElementById("form-admin2-name");
+        if (fa1) fa1.textContent = a1.name;
+        if (fa2) fa2.textContent = a2.name;
+
+        var btnF1 = document.getElementById("btn-form-wa1");
+        var btnF2 = document.getElementById("btn-form-wa2");
+        if (btnF1) btnF1.disabled = !open;
+        if (btnF2) btnF2.disabled = !open;
+
+        // Indikator antusiasme / total pengunjung (bila tersedia dari API)
+        var vCount = Number(data.visitCount || data.visits || data.totalVisits || data.views || 0);
+        var vBadge = document.getElementById("visitor-badge");
+        var vText = document.getElementById("visitor-count-text");
+        if (vBadge && vText && vCount > 0) {
+          vText.textContent = vCount.toLocaleString("id-ID") + " dilihat";
+          vBadge.classList.remove("hidden");
+        }
 
         document.getElementById("card-admin1-name").textContent = a1.name;
         document.getElementById("card-admin1-phone").textContent = formatDisplayPhone(a1.phone);
@@ -1260,19 +1514,147 @@
         if (e.target === modal) closeModal();
       });
 
-      // Modal Lightbox Poster
+      // Modal Lightbox Poster & Galeri
       var posterModal = document.getElementById("poster-modal");
-      function openPosterModal() {
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxTitle = document.getElementById("lightbox-title");
+      var lightboxDownload = document.getElementById("lightbox-download");
+
+      function openLightbox(src, title, downloadName) {
+        if (lightboxImg) lightboxImg.src = src;
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxDownload) {
+          lightboxDownload.href = src;
+          lightboxDownload.download = downloadName;
+        }
         posterModal.classList.remove("hidden");
       }
       function closePosterModal() {
         posterModal.classList.add("hidden");
       }
-      document.getElementById("btn-zoom-poster").addEventListener("click", openPosterModal);
+      document.getElementById("btn-zoom-poster").addEventListener("click", function () {
+        openLightbox("./poster-khitan-massal.jpg", "Poster Resmi Khitan Massal Gratis", "Poster-Khitan-Massal-Gratis-Al-Fatih.jpg");
+      });
+      var btnGaleri1 = document.getElementById("btn-zoom-galeri1");
+      if (btnGaleri1) {
+        btnGaleri1.addEventListener("click", function () {
+          openLightbox("./galeri-2025-1.jpg", "Dokumentasi Khitan Massal 21 Desember 2025", "Dokumentasi-Khitan-Massal-2025.jpg");
+        });
+      }
       document.getElementById("btn-close-poster").addEventListener("click", closePosterModal);
       posterModal.addEventListener("click", function (e) {
         if (e.target === posterModal) closePosterModal();
       });
+
+      // Form Mini Pra-Daftar Otomatis ke WA
+      function submitFormToAdmin(adminKey) {
+        if (!state.isOpen || state.registeredCount >= state.quota) {
+          showToast("Mohon maaf, pendaftaran saat ini sedang ditutup.");
+          return;
+        }
+        var namaAnak = (document.getElementById("f-nama-anak").value || "").trim();
+        var usiaAnak = (document.getElementById("f-usia-anak").value || "").trim();
+        var namaOrtu = (document.getElementById("f-nama-ortu").value || "").trim();
+        var alamat = (document.getElementById("f-alamat").value || "").trim();
+        var errEl = document.getElementById("form-error-msg");
+
+        if (!namaAnak || !namaOrtu || !alamat) {
+          if (errEl) {
+            errEl.textContent = "Mohon lengkapi Nama Anak, Nama Orang Tua, dan Alamat terlebih dahulu.";
+            errEl.classList.remove("hidden");
+          }
+          showToast("Lengkapi data wajib terlebih dahulu.");
+          return;
+        }
+        if (errEl) errEl.classList.add("hidden");
+
+        var admin = adminKey === "admin2" ? (state.admin2 || { name: "Bu Laila", phone: "6281336946176" }) : (state.admin1 || { name: "Bu Tia", phone: "6283111659962" });
+        var digits = String(admin.phone || "").replace(/\D/g, "");
+        if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+
+        var msg =
+          "Assalamu'alaikum " + admin.name + ", saya ingin mendaftar *Khitan Massal Gratis* Yayasan Cahaya Teladan Al Fatih:\n\n" +
+          "• Nama Anak: " + namaAnak + "\n" +
+          (usiaAnak ? "• Usia: " + usiaAnak + " tahun\n" : "") +
+          "• Nama Orang Tua/Wali: " + namaOrtu + "\n" +
+          "• Alamat: " + alamat + "\n\n" +
+          "Mohon info langkah selanjutnya. Terima kasih.";
+
+        window.open("https://wa.me/" + digits + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      }
+
+      var btnFormWa1 = document.getElementById("btn-form-wa1");
+      var btnFormWa2 = document.getElementById("btn-form-wa2");
+      if (btnFormWa1) btnFormWa1.addEventListener("click", function () { submitFormToAdmin("admin1"); });
+      if (btnFormWa2) btnFormWa2.addEventListener("click", function () { submitFormToAdmin("admin2"); });
+
+      // Unduh Pengingat Kalender (.ics)
+      var btnIcs = document.getElementById("btn-download-ics");
+      if (btnIcs) {
+        btnIcs.addEventListener("click", function () {
+          var ics = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Yayasan Cahaya Teladan Al Fatih//Khitan Massal 2026//ID",
+            "BEGIN:VEVENT",
+            "DTSTART:20261226T010000Z",
+            "DTEND:20261226T050000Z",
+            "SUMMARY:Khitan Massal Gratis - Yayasan Cahaya Teladan Al Fatih",
+            "DESCRIPTION:Pelaksanaan Khitan Massal Gratis Yayasan Cahaya Teladan Al Fatih. Bawa Fotokopi KK, KTP Orang Tua, dan Akta Kelahiran (jika ada).",
+            "LOCATION:Yayasan Cahaya Teladan Al Fatih, Jl. SMU depan Perum Mega Sakinah, Desa Sukodadi, Paiton, Probolinggo",
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+          var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "Khitan-Massal-Al-Fatih-2026.ics";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Pengingat kalender (.ics) berhasil diunduh!");
+        });
+      }
+
+      // Share ke Grup WA RT / Keluarga & Salin Teks Ajakan
+      function buildGroupShareMessage() {
+        var rem = Math.max(0, (Number(state.quota) || 150) - (Number(state.registeredCount) || 0));
+        return (
+          "Assalamu'alaikum Bapak/Ibu 🙏\n\n" +
+          "Ada kabar baik! *KHITAN MASSAL GRATIS (100% Tanpa Biaya)* dibuka untuk umum oleh *Yayasan Cahaya Teladan Al Fatih*, Paiton, Probolinggo.\n\n" +
+          "📅 Pelaksanaan: Sabtu, 26 Desember 2026\n" +
+          "📍 Lokasi: Jl. SMU depan Perum Mega Sakinah, Sukodadi, Paiton\n" +
+          "🎟️ Kuota Terbatas: 150 peserta (sisa *" + rem + "* kuota lagi!)\n\n" +
+          "Cek sisa kuota live & daftar langsung via WhatsApp panitia di sini:\n" +
+          window.location.href + "\n\n" +
+          "Bantu teruskan ke saudara atau tetangga yang membutuhkan ya 🤲"
+        );
+      }
+
+      var btnShareGrup = document.getElementById("btn-share-grup-wa");
+      if (btnShareGrup) {
+        btnShareGrup.addEventListener("click", function () {
+          window.open("https://wa.me/?text=" + encodeURIComponent(buildGroupShareMessage()), "_blank", "noopener");
+        });
+      }
+
+      var btnCopyAjakan = document.getElementById("btn-copy-ajakan");
+      if (btnCopyAjakan) {
+        btnCopyAjakan.addEventListener("click", function () {
+          var txt = buildGroupShareMessage();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              showToast("Teks ajakan grup WA berhasil disalin!");
+            }).catch(function () {
+              showToast("Gagal menyalin teks ajakan.");
+            });
+          } else {
+            showToast("Browser tidak mendukung salin otomatis.");
+          }
+        });
+      }
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
